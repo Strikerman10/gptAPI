@@ -12,7 +12,7 @@ let userId    = localStorage.getItem("userId")    || null;
 let chats = [];
 let currentIndex = null;
 let currentProvider = localStorage.getItem("chat_provider") || "openai";
-let currentModel    = localStorage.getItem("chat_model")    || "gpt-5.5-2026-04-23";
+let currentModel    = localStorage.getItem("chat_model")    || "gpt-6.2-sol";
 
 // ==========================
 // ANDROID BRIDGE & MODEL CATALOG
@@ -83,8 +83,8 @@ const MODEL_PROVIDERS = [
 ];
 
 const DEFAULT_MODELS = [
-  { provider: "openai",     id: "gpt-6-astra",               name: "GPT 6 Astra" },
-  { provider: "openai",     id: "gpt-6.1-Sol",               name: "GPT 6.1 Sol" },
+  { provider: "openai",     id: "gpt-6.2-sol",               name: "GPT 6.2 Sol" },
+  { provider: "openai",     id: "gpt-6.2-astra",             name: "GPT 6.2 Astra" },
   { provider: "openai",     id: "gpt-6.1-terra",             name: "GPT 6.1 Terra" },
   { provider: "openai",     id: "gpt-6-luna",                name: "GPT 6 Luna" },
   { provider: "anthropic",  id: "claude-opus-5-5",           name: "Claude Opus 5.5" },
@@ -2071,7 +2071,7 @@ modelSelector.addEventListener("change", (e) => {
     currentModel = parts[1];
   } else {
     currentProvider = "openai";
-    currentModel = value || "gpt-5.5-2026-04-23";
+    currentModel = value || "gpt-6.2-sol";
   }
 
   localStorage.setItem("chat_provider", currentProvider);
